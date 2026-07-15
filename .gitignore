@@ -1,0 +1,28 @@
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Databases & Vector Stores
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+VECTOR_DATABASE/
+VECTOR_DATABASE_TEST/
+INDEX/
+CACHE/
+books_test_backup/
+platform_logs.log
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# OS-specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
