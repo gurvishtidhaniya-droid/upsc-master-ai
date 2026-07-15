@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC & State PCS Master AI Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Marked.js (Markdown Parser) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container" class="authenticated-state hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>UPSC Master</h1>
+                    <span>AI Platform</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#ai-chat" class="nav-item" data-view="ai-chat">
+                    <i data-lucide="message-circle"></i>
+                    <span>AI Chat</span>
+                </a>
+                <a href="#knowledge-library" class="nav-item" data-view="knowledge-library">
+                    <i data-lucide="database"></i>
+                    <span>Knowledge Library</span>
+                </a>
+                <a href="#book-writer" class="nav-item" data-view="book-writer">
+                    <i data-lucide="book-open"></i>
+                    <span>Book Writer</span>
+                </a>
+                <a href="#notes-generator" class="nav-item" data-view="notes-generator">
+                    <i data-lucide="file-text"></i>
+                    <span>Notes Generator</span>
+                </a>
+                <a href="#mcq-generator" class="nav-item" data-view="mcq-generator">
+                    <i data-lucide="check-square"></i>
+                    <span>MCQ Generator</span>
+                </a>
+                <a href="#mains-generator" class="nav-item" data-view="mains-generator">
+                    <i data-lucide="pen-tool"></i>
+                    <span>Mains Generator</span>
+                </a>
+                <a href="#current-affairs" class="nav-item" data-view="current-affairs">
+                    <i data-lucide="globe"></i>
+                    <span>Current Affairs</span>
+                </a>
+                <a href="#prompt-library" class="nav-item" data-view="prompt-library">
+                    <i data-lucide="terminal"></i>
+                    <span>Prompt Library</span>
+                </a>
+                <a href="#projects" class="nav-item" data-view="projects">
+                    <i data-lucide="folder"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="#downloads" class="nav-item" data-view="downloads">
+                    <i data-lucide="download"></i>
+                    <span>Downloads</span>
+                </a>
+                <a href="#settings" class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-badge">
+                    <div class="user-avatar">
+                        <i data-lucide="user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="current-user-name" class="user-name">User Name</span>
+                        <span id="current-user-role" class="user-role">aspirant</span>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-logout" title="Log Out">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h2 id="view-title">Dashboard</h2>
+                    <div class="project-selector-wrapper">
+                        <i data-lucide="folder-git2"></i>
+                        <select id="header-project-select" class="header-project-select">
+                            <option value="">General Project</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator online">
+                        <span class="pulse"></span>
+                        <span id="api-status-text">Backend: Connecting...</span>
+                    </div>
+                    <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- VIEW: Dashboard -->
+                <section id="view-dashboard" class="content-view active">
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h3>Welcome back, Officer Trainee!</h3>
+                            <p>Generate high-quality UPSC Mains answers, practice MCQs, draft comprehensive book chapters, or index academic materials instantly.</p>
+                        </div>
+                        <div class="welcome-illustration">
+                            <i data-lucide="award"></i>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon red-theme">
+                                <i data-lucide="files"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Indexed Documents</span>
+                                <h4 id="stat-documents-count">0</h4>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue-theme">
+                                <i data-lucide="message-square"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">Active Chat Sessions</span>
+                                <h4 id="stat-chats-count">0</h4>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green-theme">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <div class="stat-details">
+                                <span class="stat-label">AI Engine Status</span>
+                                <h4 id="stat-engine-status">Ready</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Quick Action Hub</h3>
+                    <div class="quick-links-grid">
+                        <div class="quick-card" onclick="app.navigateTo('ai-chat')">
+                            <i data-lucide="message-square" class="card-icon"></i>
+                            <h5>AI Chat Room</h5>
+                            <p>Interactive ChatGPT-style portal with vector context citation.</p>
+                        </div>
+                        <div class="quick-card" onclick="app.navigateTo('notes-generator')">
+                            <i data-lucide="file-text" class="card-icon"></i>
+                            <h5>Notes Generator</h5>
+                            <p>Create detailed/short/bilingual notes with PYQ analysis.</p>
+                        </div>
+                        <div class="quick-card" onclick="app.navigateTo('mcq-generator')">
+                            <i data-lucide="check-square" class="card-icon"></i>
+                            <h5>Generate MCQs</h5>
+                            <p>Practice statement-based and list-matching Prelims questions.</p>
+                        </div>
+                        <div class="quick-card" onclick="app.navigateTo('mains-generator')">
+                            <i data-lucide="pen-tool" class="card-icon"></i>
+                            <h5>Mains Answers</h5>
+                            <p>Generate structure-conforming answers with value-added case studies.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: AI Chat -->
+                <section id="view-ai-chat" class="content-view">
+                    <div class="chat-layout">
+                        <!-- Chat Sidebar (Sessions & Folders) -->
+                        <div class="chat-sidebar">
+                            <button id="btn-new-chat" class="btn-new-chat">
+                                <i data-lucide="plus"></i> New Chat
+                            </button>
+                            <div class="chat-history-list" id="chat-sessions-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Window -->
+                        <div class="chat-window">
+                            <div class="chat-messages-container" id="chat-messages-container">
+                                <div class="chat-welcome-screen">
+                                    <div class="welcome-icon">
+                                        <i data-lucide="graduation-cap"></i>
+                                    </div>
+                                    <h4>Ask UPSC Master AI</h4>
+                                    <p>I can search indexed syllabus files and compose high-quality answers citing government sources.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-input-area">
+                                <div class="chat-input-controls">
+                                    <label class="toggle-control">
+                                        <input type="checkbox" id="chat-use-rag" checked>
+                                        <span class="toggle-label">Use Library Sources (RAG)</span>
+                                    </label>
+                                </div>
+                                <form id="chat-input-form" class="chat-input-form">
+                                    <textarea id="chat-message-input" placeholder="Type a concept, question or prompt here..." required></textarea>
+                                    <button type="submit" class="chat-send-btn" id="chat-send-btn">
+                                        <i data-lucide="send"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Knowledge Library -->
+                <section id="view-knowledge-library" class="content-view">
+                    <div class="ingest-layout">
+                        <div class="glass-card">
+                            <h4 class="card-title">Add Reference Materials</h4>
+                            <p class="card-subtitle">Index academic documents, websites, and transcripts into the vector database.</p>
+                            
+                            <!-- Drag & Drop Zone -->
+                            <div class="upload-dropzone" id="upload-dropzone">
+                                <i data-lucide="upload-cloud"></i>
+                                <h5>Drag & Drop Files Here</h5>
+                                <p>Supports PDF, DOCX, PPTX, TXT, CSV, Excel (xlsx) up to 250MB</p>
+                                <span class="file-select-label">Or Click to Browse Files</span>
+                                <input type="file" id="file-uploader" class="hidden" multiple>
+                            </div>
+                            
+                            <div id="upload-progress-list" class="upload-progress-list">
+                                <!-- Progress bars loaded here -->
+                            </div>
+
+                            <form id="form-ingest-dir-lib" class="input-form" style="margin-top: 24px;">
+                                <div class="form-group">
+                                    <label for="ingest-dir-path-lib">Local Directory Path (Server-side Ingest)</label>
+                                    <div class="search-input-wrapper">
+                                        <input type="text" id="ingest-dir-path-lib" placeholder="e.g. d:\upsc master project\NCERT" required>
+                                        <button type="submit" class="btn-primary">Scan & Ingest Dir</button>
+                                    </div>
+                                </div>
+                            </form>
+                            <div id="ingest-status-lib" class="status-msg hidden"></div>
+                        </div>
+
+                        <div class="glass-card">
+                            <h4 class="card-title">Indexed Knowledge Base</h4>
+                            <p class="card-subtitle">List of reference files stored in ChromaDB and BM25.</p>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Source File Path</th>
+                                            <th style="width: 100px;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="table-indexed-sources-lib">
+                                        <tr>
+                                            <td colspan="2" class="text-center text-muted">No files indexed yet or loading...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Book Writer -->
+                <section id="view-book-writer" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Standard Book Writer</h4>
+                        <p class="card-subtitle">Generate detailed, standard textbook-style chapters with syllabus mappings and visual schematic recommendations.</p>
+                        
+                        <form id="form-book-writer-gen" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label for="book-writer-title">Chapter Title</label>
+                                    <input type="text" id="book-writer-title" placeholder="e.g. Fundamental Rights in Indian Constitution" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="book-writer-exam">Target Syllabus</label>
+                                    <select id="book-writer-exam">
+                                        <option value="UPSC GS-II (Polity)">UPSC GS-II (Polity)</option>
+                                        <option value="UPSC GS-I (History)">UPSC GS-I (History)</option>
+                                        <option value="UPSC GS-III (Economy)">UPSC GS-III (Economy)</option>
+                                        <option value="UPPSC GS-II (Executive)">UPPSC GS-II (Executive)</option>
+                                        <option value="HPSC GS-I (Modern India)">HPSC GS-I (Modern India)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="book-writer-context">Custom Instructions or Subsections</label>
+                                    <textarea id="book-writer-context" placeholder="Add specific frameworks or committee references (e.g. ARC recommendations)..."></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="book-open"></i> Write Book Chapter
+                            </button>
+                        </form>
+
+                        <div id="book-writer-results" class="results-container hidden">
+                            <div class="action-bar">
+                                <h5>Generated Study Draft</h5>
+                                <div class="action-btn-group">
+                                    <button class="btn-secondary" onclick="app.copyToClipboard('book-writer-content')">
+                                        <i data-lucide="copy"></i> Copy
+                                    </button>
+                                    <button class="btn-secondary" onclick="app.downloadAs('book-writer-content', 'Book_Chapter.md')">
+                                        <i data-lucide="download"></i> Download MD
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="book-writer-content" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Notes Generator -->
+                <section id="view-notes-generator" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Notes Generator</h4>
+                        <p class="card-subtitle">Generate detailed notes, short revision notes, or bilingual notes with topic relevance mapping.</p>
+                        
+                        <form id="form-notes-gen" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label for="notes-topic">Notes Topic</label>
+                                    <input type="text" id="notes-topic" placeholder="e.g. Speaker of Lok Sabha - Powers & Issues" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes-type">Notes Format</label>
+                                    <select id="notes-type">
+                                        <option value="Detailed Notes">Detailed Notes</option>
+                                        <option value="Short Notes">Short Revision Notes</option>
+                                        <option value="Bilingual Notes (Hindi/English)">Bilingual (Hindi/English)</option>
+                                        <option value="Mind Map Summary">Mind Map Summary</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes-exam">Target Paper</label>
+                                    <select id="notes-exam">
+                                        <option value="UPSC GS-2">UPSC GS-2 (Polity/IR)</option>
+                                        <option value="UPSC GS-3">UPSC GS-3 (Economy/Sci-Tech)</option>
+                                        <option value="UPSC GS-1">UPSC GS-1 (History/Geo)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="notes-context">Extra Context (Optional)</label>
+                                    <input type="text" id="notes-context" placeholder="Add specific reports or directives to cover...">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="file-text"></i> Generate notes
+                            </button>
+                        </form>
+
+                        <div id="notes-results" class="results-container hidden">
+                            <div class="action-bar">
+                                <h5>Generated Study Notes</h5>
+                                <div class="action-btn-group">
+                                    <button class="btn-secondary" onclick="app.copyToClipboard('notes-content')">
+                                        <i data-lucide="copy"></i> Copy
+                                    </button>
+                                    <button class="btn-secondary" onclick="app.downloadAs('notes-content', 'UPSC_Notes.md')">
+                                        <i data-lucide="download"></i> Download MD
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="notes-content" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: MCQ Generator -->
+                <section id="view-mcq-generator" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Prelims MCQ Generator</h4>
+                        <p class="card-subtitle">Generate UPSC/PCS standard statement-based and list-matching questions with detailed answers.</p>
+                        
+                        <form id="form-mcq-gen-view" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group flex-2">
+                                    <label for="mcq-topic-view">Syllabus Topic</label>
+                                    <input type="text" id="mcq-topic-view" placeholder="e.g. Ninth Schedule / Article 31B" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mcq-exam-view">Pattern Format</label>
+                                    <select id="mcq-exam-view">
+                                        <option value="UPSC CSE Standard">UPSC CSE (Statement-based)</option>
+                                        <option value="UPPSC Standard">UPPSC (Fact-based / Statement)</option>
+                                        <option value="HPSC Standard">HPSC (Assertion-Reason)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mcq-count-view">Count</label>
+                                    <input type="number" id="mcq-count-view" min="1" max="10" value="3">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="help-circle"></i> Generate Practice Questions
+                            </button>
+                        </form>
+
+                        <div id="mcq-results-view" class="results-container hidden">
+                            <div class="action-bar">
+                                <h5>Generated MCQs</h5>
+                                <button class="btn-secondary" onclick="app.copyToClipboard('mcq-content-view')">
+                                    <i data-lucide="copy"></i> Copy
+                                </button>
+                            </div>
+                            <div id="mcq-content-view" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Mains Generator -->
+                <section id="view-mains-generator" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Mains Model Answer Writer</h4>
+                        <p class="card-subtitle">Generates structured UPSC Mains answers with Introduction, Body, Way Forward, and Conclusion.</p>
+                        
+                        <form id="form-mains-gen-view" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mains-question-view">Mains Question</label>
+                                    <textarea id="mains-question-view" placeholder="e.g. Critically analyze the role of cooperative federalism in managing inter-state water disputes." required></textarea>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="mains-exam-view">Target Exam</label>
+                                    <select id="mains-exam-view">
+                                        <option value="UPSC GS-II (250 Words)">UPSC GS-II (250 Words)</option>
+                                        <option value="UPSC GS-III (150 Words)">UPSC GS-III (150 Words)</option>
+                                        <option value="UPPSC PCS Mains Essay">UPPSC Essay Paper</option>
+                                        <option value="HPSC Mains GS Part A">HPSC Mains GS Paper</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mains-context-view">Additional Context / RAG Prompt (Optional)</label>
+                                    <input type="text" id="mains-context-view" placeholder="Add specific guidance or report references...">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="pen-tool"></i> Generate Mains Answer
+                            </button>
+                        </form>
+
+                        <div id="mains-results-view" class="results-container hidden">
+                            <div class="action-bar">
+                                <h5>Generated Model Answer</h5>
+                                <div class="action-btn-group">
+                                    <button class="btn-secondary" onclick="app.copyToClipboard('mains-answer-content-view')">
+                                        <i data-lucide="copy"></i> Copy
+                                    </button>
+                                    <button class="btn-secondary" onclick="app.downloadAs('mains-answer-content-view', 'Mains_Answer.md')">
+                                        <i data-lucide="download"></i> Download MD
+                                    </button>
+                                </div>
+                            </div>
+                            <div id="mains-answer-content-view" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Current Affairs -->
+                <section id="view-current-affairs" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Daily Current Affairs Summarizer</h4>
+                        <p class="card-subtitle">Synthesize and summarize latest news articles or PIB circulars for study notes.</p>
+                        
+                        <form id="form-current-affairs" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ca-text">Enter News Article or URL Link</label>
+                                    <textarea id="ca-text" placeholder="Paste circular texts from PIB, PRS Legislative Research, or target URL link..." required></textarea>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="globe"></i> Summarize Current Affairs
+                            </button>
+                        </form>
+
+                        <div id="ca-results" class="results-container hidden">
+                            <div class="action-bar">
+                                <h5>Summarized Current Affairs Notes</h5>
+                                <button class="btn-secondary" onclick="app.copyToClipboard('ca-content')">
+                                    <i data-lucide="copy"></i> Copy
+                                </button>
+                            </div>
+                            <div id="ca-content" class="markdown-preview"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Prompt Library -->
+                <section id="view-prompt-library" class="content-view">
+                    <div class="prompt-library-layout">
+                        <div class="glass-card">
+                            <h4 class="card-title">Save Custom Prompt</h4>
+                            <p class="card-subtitle">Store custom system instructions or templates for fast reuse.</p>
+                            
+                            <form id="form-save-prompt" class="input-form">
+                                <div class="form-group">
+                                    <label for="prompt-title">Prompt Title</label>
+                                    <input type="text" id="prompt-title" placeholder="e.g. Always answer in Hindi with ARC recommendations" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prompt-content">Prompt Template Content</label>
+                                    <textarea id="prompt-content" placeholder="Enter your prompt instructions..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="prompt-category">Category</label>
+                                    <input type="text" id="prompt-category" placeholder="e.g. Mains, History, Translation">
+                                </div>
+                                <button type="submit" class="btn-primary">Save to Library</button>
+                            </form>
+                        </div>
+
+                        <div class="glass-card">
+                            <h4 class="card-title">Saved Prompt Templates</h4>
+                            <p class="card-subtitle">One-click copy or run options.</p>
+                            <div class="prompts-grid-list" id="prompts-container-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Projects -->
+                <section id="view-projects" class="content-view">
+                    <div class="projects-layout">
+                        <div class="glass-card">
+                            <h4 class="card-title">Create Workspace Project</h4>
+                            <p class="card-subtitle">Segment your studies, chats, and libraries by category/subject.</p>
+                            
+                            <form id="form-create-project" class="input-form">
+                                <div class="form-group">
+                                    <label for="project-name">Project Name</label>
+                                    <div class="search-input-wrapper">
+                                        <input type="text" id="project-name" placeholder="e.g. History Optional / Economy GS3" required>
+                                        <button type="submit" class="btn-primary">Create Project</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="glass-card">
+                            <h4 class="card-title">Select Active Project Workspace</h4>
+                            <p class="card-subtitle">Switch between isolated project databases.</p>
+                            <div class="projects-selection-grid" id="projects-container-grid">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Downloads -->
+                <section id="view-downloads" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Generated Study Material Downloads</h4>
+                        <p class="card-subtitle">List of materials generated and exported during your active sessions.</p>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Material Title</th>
+                                        <th>File Format</th>
+                                        <th style="width: 120px;">Download</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-downloads-list">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">No downloads generated yet.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Settings -->
+                <section id="view-settings" class="content-view">
+                    <div class="glass-card">
+                        <h4 class="card-title">Active AI Model Configuration</h4>
+                        <p class="card-subtitle">Configure API keys, model selections, and base instructions.</p>
+                        
+                        <form id="form-update-settings" class="input-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="settings-provider">Active LLM Provider</label>
+                                    <select id="settings-provider">
+                                        <option value="local">Local Mock / Fallback Engine</option>
+                                        <option value="openai">OpenAI (GPT Models)</option>
+                                        <option value="gemini">Google Gemini (Flash/Pro)</option>
+                                        <option value="claude">Anthropic Claude</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="settings-model">Model ID</label>
+                                    <input type="text" id="settings-model" placeholder="e.g. gpt-4o / gemini-1.5-flash">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="settings-openai-key">OpenAI API Key</label>
+                                    <input type="password" id="settings-openai-key" placeholder="sk-...">
+                                </div>
+                                <div class="form-group">
+                                    <label for="settings-gemini-key">Gemini API Key</label>
+                                    <input type="password" id="settings-gemini-key" placeholder="AIzaSy...">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="settings-claude-key">Claude API Key</label>
+                                    <input type="password" id="settings-claude-key" placeholder="sk-ant-...">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="settings-instruction">System Instruction / Base Rules</label>
+                                    <textarea id="settings-instruction" placeholder="You are UPSC Master, an expert coach..."></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                                <i data-lucide="check"></i> Save Configurations
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Unauthenticated State: Auth Portal -->
+    <div id="auth-container" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i data-lucide="graduation-cap"></i>
+                </div>
+                <h2>UPSC Master</h2>
+                <p>AI-Powered UPSC & State PCS Study Platform</p>
+            </div>
+            
+            <!-- Tab switches -->
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active">Log In</button>
+                <button id="tab-register" class="auth-tab">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="mail"></i>
+                        <input type="email" id="login-email" placeholder="officer@upsc.gov.in" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-auth">Log In <i data-lucide="arrow-right"></i></button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="auth-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="user"></i>
+                        <input type="text" id="register-name" placeholder="Rajesh Kumar" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="mail"></i>
+                        <input type="email" id="register-email" placeholder="rajesh@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="lock"></i>
+                        <input type="password" id="register-password" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-role">Select Account Role</label>
+                    <div class="input-icon-wrapper">
+                        <i data-lucide="shield"></i>
+                        <select id="register-role" class="auth-select">
+                            <option value="aspirant">Aspirant (Viewer)</option>
+                            <option value="editor">Editor (Can Ingest & Manage Content)</option>
+                            <option value="admin">Administrator (Full Access)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-auth">Create Account <i data-lucide="user-plus"></i></button>
+            </form>
+            
+            <div id="auth-error-msg" class="auth-error hidden"></div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i data-lucide="info" id="toast-icon"></i>
+        <span id="toast-msg">Notification Message</span>
+    </div>
+
+    <!-- Custom Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
